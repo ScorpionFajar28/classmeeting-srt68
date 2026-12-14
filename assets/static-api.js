@@ -367,7 +367,9 @@
         }
 
         case 'bulk_import': {
-          const items = Array.isArray(jsonBody?.items) ? jsonBody.items : [];
+          const items = Array.isArray(jsonBody?.items)
+            ? jsonBody.items
+            : (Array.isArray(jsonBody?.rows) ? jsonBody.rows : []);
           if (items.length === 0) return makeJsonResponse({ ok: false, message: 'Data impor kosong.' }, 422);
           const mode = jsonBody?.mode === 'replace' ? 'replace' : 'append';
           const existing = mode === 'replace' ? [] : await getPeserta();
@@ -460,7 +462,7 @@
         }
 
         case 'twibbon_track_download': {
-          const cid = Number(jsonBody?.campaign_id || 0);
+          const cid = Number(jsonBody?.campaign_id || jsonBody?.id || 0);
           if (cid <= 0) return makeJsonResponse({ ok: false, message: 'ID kampanye tidak valid.' }, 400);
           if (IS_ONLINE) {
             const { data } = await sbRest('rpc/increment_twibbon_download', {
