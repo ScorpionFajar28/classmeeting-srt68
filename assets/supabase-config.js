@@ -10,7 +10,7 @@
  * Jika dibiarkan kosong, aplikasi otomatis berjalan dalam Mode Lokal (browser saja).
  */
 window.SUPABASE_CONFIG = {
-  url: '',
-  anonKey: '',
+  url: 'https://bdztwqkroxhdwlgtzgvp.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkenR3cWtyb3hoZHdsZ3R6Z3ZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMTY4OTMsImV4cCI6MjExMjc5Mjg5M30.Ik7J0nf3nwGEC5WB-0RSTD7Rm7x__nBEh2pSv9nqu-8',
   bucket: 'srt68-media',
 };
