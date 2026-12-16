@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio ID Card B3 — Portal ID Card & Twibbon SRT 68 Luwu Utara</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <img id="topbar-logo-img" src="assets/logo-sekolah-rakyat.png" alt="Logo">
+    <div>
+      <h1>Class Meeting Studio — SRT 68 Luwu Utara</h1>
+      <small>ID Card B3 (8,5 × 11 cm) &amp; Twibbon Bulat HD Tanpa Watermark</small>
+    </div>
+  </div>
+
+  <nav class="portal-nav" aria-label="Menu Utama">
+    <a href="index.html" class="portal-nav-link ">Pasang Twibbon</a>
+    <a href="idcard.html" class="portal-nav-link active">Studio ID Card B3</a>
+    <a href="twibbon-admin.html" class="portal-nav-link ">Kelola Twibbon</a>
+  </nav>
+
+  <div class="topbar-actions">
+    <span id="storage-status-badge" class="badge-kelas" style="background:rgba(255,255,255,0.14);color:#e2e8f0;border:1px solid rgba(255,255,255,0.2);">Memuat...</span>
+  </div>
+</header>
+
+<div class="sub-actionbar">
+  <div class="sub-actionbar-inner">
+    <div class="sub-actionbar-title">
+      <span>Studio ID Card Peserta Lomba — Ukuran B3 (8,5 × 11 cm / 85 × 110 mm)</span>
+      <span class="badge-kelas"><span id="badge-peserta-count">83</span> Siswa</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-save-settings" class="btn btn-success btn-sm">Simpan Desain</button>
+      <button id="btn-print-checked" class="btn btn-accent btn-sm">Cetak Terpilih (<span id="checked-count">0</span>)</button>
+      <button id="btn-print-filtered" class="btn btn-primary btn-sm">Cetak Semua / Kelas</button>
+    </div>
+  </div>
+</div>
+
+<main class="workspace">
+  <!-- LEFT: LIVE EDITOR -->
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-desain">Desain &amp; Warna</button>
+      <button class="tab-btn" data-tab="tab-teks">Teks Kartu</button>
+      <button class="tab-btn" data-tab="tab-cetak">Aset &amp; Cetak</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- TAB 1: DESAIN -->
+      <div id="tab-desain" class="tab-pane active">
+        <div class="form-grid">
+          <div class="field">
+            <label for="set-theme">Tema / Gaya ID Card (Tanpa Foto)</label>
+            <select id="set-theme" class="live-setting">
+              <option value="navy-coral">Modern Navy-Coral (Gaya Referensi ID Card)</option>
+              <option value="ocean-blue">Biru Laut Aesthetic (Tema Class Meeting)</option>
+            </select>
+          </div>
+
+          <div class="form-row-3">
+            <div class="field">
+              <label for="set-primary">Warna Utama</label>
+              <input type="color" id="set-primary" class="live-setting">
+            </div>
+            <div class="field">
+              <label for="set-accent1">Aksen 1</label>
+              <input type="color" id="set-accent1" class="live-setting">
+            </div>
+            <div class="field">
+              <label for="set-accent2">Aksen 2</label>
+              <input type="color" id="set-accent2" class="live-setting">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="set-font">Font Judul "Class Meeting"</label>
+            <select id="set-font" class="live-setting">
+              <option value="Great Vibes">Great Vibes (Script Elegan)</option>
+              <option value="Dancing Script">Dancing Script (Aesthetic)</option>
+              <option value="Alex Brush">Alex Brush (Kaligrafi)</option>
+              <option value="Pacifico">Pacifico (Santai &amp; Tegas)</option>
+              <option value="Playfair Display">Playfair Display (Klasik)</option>
+              <option value="CustomUploadedFont">Font Kustom Terunggah (mis. Silver Garden)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Unggah Font Kustom (.ttf / .otf / .woff2)</label>
+            <input type="file" id="input-upload-font" accept=".ttf,.otf,.woff,.woff2">
+            <div id="custom-font-status" class="hint"></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:4px 0;">
+
+          <label class="toggle-row">
+            <span>Tampilkan QR Code Peserta</span>
+            <input type="checkbox" id="set-show-qr" class="live-setting">
+          </label>
+          <label class="toggle-row">
+            <span>Tampilkan Panduan Lubang Tali</span>
+            <input type="checkbox" id="set-show-hole" class="live-setting">
+          </label>
+          <label class="toggle-row">
+            <span>Tampilkan Garis Potong saat Cetak</span>
+            <input type="checkbox" id="set-show-crop" class="live-setting">
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEKS -->
+      <div id="tab-teks" class="tab-pane">
+        <div class="form-grid">
+          <div class="field">
+            <label for="set-school">Nama Sekolah</label>
+            <input type="text" id="set-school" class="live-setting">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="set-title1">Judul Baris 1</label>
+              <input type="text" id="set-title1" class="live-setting">
+            </div>
+            <div class="field">
+              <label for="set-title2">Judul Baris 2</label>
+              <input type="text" id="set-title2" class="live-setting">
+            </div>
+          </div>
+          <div class="field">
+            <label for="set-badge">Teks Badge Status</label>
+            <input type="text" id="set-badge" class="live-setting">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="set-date">Tanggal Kegiatan</label>
+              <input type="text" id="set-date" class="live-setting">
+            </div>
+            <div class="field">
+              <label for="set-location">Lokasi</label>
+              <input type="text" id="set-location" class="live-setting">
+            </div>
+          </div>
+          <div class="field">
+            <label for="set-committee">Teks Panitia</label>
+            <input type="text" id="set-committee" class="live-setting">
+          </div>
+          <div class="field">
+            <label for="set-footer">Teks Footer Bawah</label>
+            <input type="text" id="set-footer" class="live-setting">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ASET & CETAK -->
+      <div id="tab-cetak" class="tab-pane">
+        <div class="form-grid">
+          <div class="field">
+            <label>Ganti Logo Sekolah (PNG / JPG / SVG)</label>
+            <input type="file" id="input-upload-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <div class="hint">Logo default Sekolah Rakyat sudah terpasang otomatis.</div>
+          </div>
+          <div class="field">
+            <label for="set-paper">Ukuran Kertas Cetak Massal (4 Kartu/Halaman)</label>
+            <select id="set-paper" class="live-setting">
+              <option value="F4">F4 / Folio (215 × 330 mm) — Rekomendasi</option>
+              <option value="A4">A4 (210 × 297 mm)</option>
+            </select>
+            <div class="hint">Ukuran setiap kartu tetap presisi 85 × 110 mm (B3 insert).</div>
+          </div>
+          <div class="field">
+            <label for="set-qr-prefix">Prefix Kode QR</label>
+            <input type="text" id="set-qr-prefix" class="live-setting">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: LIVE PREVIEW + DATA PESERTA -->
+  <div class="right-col">
+    <!-- LIVE PREVIEW -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pratinjau Langsung ID Card B3 (8,5 × 11 cm)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-download-png" class="btn btn-outline btn-sm">Unduh PNG</button>
+          <button id="btn-print-single" class="btn btn-primary btn-sm">Cetak Kartu Ini</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-meta">
+          <span class="pill-info">Peserta Aktif: <span id="preview-active-label">-</span></span>
+          <span class="pill-info">Ukuran Cetak: 85 × 110 mm (B3)</span>
+        </div>
+
+        <div id="preview-card" class="idcard-b3 theme-navy-coral">
+          <div class="idcard-hole"></div>
+          <div class="card-header-bg"></div>
+          <div class="card-header-arc-left"></div>
+          <div class="card-header-arc-right"></div>
+
+          <div class="card-top">
+            <div class="card-logo-wrap">
+              <img id="card-logo-img" src="assets/logo-sekolah-rakyat.png" alt="Logo Sekolah">
+            </div>
+            <div id="card-school-name" class="card-school-name"></div>
+          </div>
+
+          <div class="card-emblem-wrap">
+            <div class="card-emblem-inner">
+              <div class="card-emblem-spark">✦ ✧ ✦</div>
+              <div class="card-event-title">
+                <span id="card-title-1">Class</span>
+                <span id="card-title-2">Meeting</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="card-badge" class="card-badge">PESERTA LOMBA</div>
+
+          <div class="card-body">
+            <div class="card-info-block">
+              <div id="card-student-name" class="card-student-name"></div>
+              <table class="card-meta-table">
+                <tr><td class="lbl">No. Peserta</td><td class="sep">:</td><td id="card-no-peserta" class="val"></td></tr>
+                <tr><td class="lbl">Kelas</td><td class="sep">:</td><td id="card-kelas" class="val"></td></tr>
+                <tr><td class="lbl">Lomba</td><td class="sep">:</td><td id="card-lomba" class="val"></td></tr>
+                <tr><td class="lbl">Tanggal</td><td class="sep">:</td><td id="card-tanggal" class="val"></td></tr>
+              </table>
+            </div>
+            <div id="card-qr" class="card-qr-box"></div>
+          </div>
+
+          <div id="card-committee" class="card-committee"></div>
+          <div id="card-footer" class="card-footer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAJEMEN PESERTA -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Daftar Peserta Lomba (<span id="count-peserta">0</span>)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            Impor Excel (.xlsx)
+            <input type="file" id="input-import-excel" accept=".xlsx,.xls,.csv" style="display:none;">
+          </label>
+          <button id="btn-add-peserta" class="btn btn-primary btn-sm">+ Tambah Peserta</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="table-toolbar">
+          <input type="text" id="search-peserta" placeholder="Cari nama, kelas, no. peserta, atau lomba..." style="flex:1;min-width:200px;">
+          <select id="filter-kelas"></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:34px;"><input type="checkbox" id="check-all" title="Pilih semua yang tampil"></th>
+                <th>No. Peserta</th>
+                <th>Nama Peserta (Klik untuk Pratinjau)</th>
+                <th>Kelas</th>
+                <th>Cabang Lomba</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="peserta-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- MODAL TAMBAH / EDIT PESERTA -->
+<div id="modal-peserta" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="panel-header">
+      <h2 id="modal-peserta-title">Tambah Peserta</h2>
+      <button type="button" id="btn-close-modal" class="btn btn-outline btn-sm">Tutup</button>
+    </div>
+    <div class="panel-body">
+      <form id="form-peserta" class="form-grid">
+        <input type="hidden" id="form-p-id">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="form-p-no">No. Peserta</label>
+            <input type="text" id="form-p-no" placeholder="2026-SR-084">
+          </div>
+          <div class="field">
+            <label for="form-p-kelas">Kelas</label>
+            <input type="text" id="form-p-kelas" placeholder="SMP Kelas 8A" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="form-p-nama">Nama Lengkap Siswa</label>
+          <input type="text" id="form-p-nama" placeholder="Nama lengkap peserta" required>
+        </div>
+        <div class="field">
+          <label for="form-p-lomba">Cabang Lomba</label>
+          <textarea id="form-p-lomba" rows="2" placeholder="Contoh: Sepak Bola Mini, Bola Voli"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Data Peserta</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<footer class="portal-footer">
+  <span id="portal-footer-text">Sekolah Rakyat Terintegrasi 68 Luwu Utara</span> • Vercel + GitHub + Supabase
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/default-data.js"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/static-api.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(async () => {
+  const settings = await window.StaticAPI.getSettingsResolved();
+  const peserta = await window.StaticAPI.getPeserta();
+  window.INITIAL_SETTINGS = settings;
+  window.INITIAL_PESERTA = peserta;
+
+  const topLogo = document.getElementById('topbar-logo-img');
+  if (topLogo && settings.logo_path) topLogo.src = settings.logo_path;
+  const cardLogo = document.getElementById('card-logo-img');
+  if (cardLogo && settings.logo_path) cardLogo.src = settings.logo_path;
+  const footerText = document.getElementById('portal-footer-text');
+  if (footerText && settings.footer_text) footerText.textContent = settings.footer_text;
+  const badgeCount = document.getElementById('badge-peserta-count');
+  if (badgeCount) badgeCount.textContent = String(peserta.length);
+
+  const s = document.createElement('script');
+  s.src = 'assets/app.js';
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

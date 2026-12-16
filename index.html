@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasang Twibbon — Class Meeting Studio SRT 68 Luwu Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .twb-campaign-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .twb-campaign-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .twb-campaign-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .twb-campaign-pill:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .twb-campaign-pill.active {
+      background: linear-gradient(135deg, #112447, #1d4ed8);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .twb-nav-arrows {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+    }
+    .twb-upload-primary {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGASI UTAMA PORTAL -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img id="topbar-logo-img" src="assets/logo-sekolah-rakyat.png" alt="Logo Sekolah Rakyat">
+      <div>
+        <h1>Class Meeting Studio — SRT 68 Luwu Utara</h1>
+        <small>Twibbon HD Tanpa Watermark &amp; Studio ID Card B3</small>
+      </div>
+    </div>
+
+    <nav class="portal-nav" aria-label="Menu Utama">
+      <a href="index.html" class="portal-nav-link active">Pasang Twibbon</a>
+      <a href="idcard.html" class="portal-nav-link">Studio ID Card B3</a>
+      <a href="twibbon-admin.html" class="portal-nav-link">Kelola Twibbon</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <span id="storage-status-badge" class="status-pill">Memuat status...</span>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA TWIBBON (TANPA ANIMASI MASKOT) -->
+  <main class="twb-container unified-twb">
+
+    <!-- NAVIGASI PILIH BINGKAI TWIBBON (Otomatis muncul jika > 1 kampanye) -->
+    <div id="twb-campaign-nav" class="twb-campaign-nav" style="display:none;">
+      <div id="twb-campaign-pills" class="twb-campaign-pills"></div>
+      <div class="twb-nav-arrows">
+        <button type="button" id="btn-prev-campaign" class="btn btn-outline btn-sm">&larr; Sebelumnya</button>
+        <button type="button" id="btn-next-campaign" class="btn btn-outline btn-sm">Berikutnya &rarr;</button>
+      </div>
+    </div>
+
+    <div class="twb-grid">
+      <!-- KOLOM KIRI: KANVAS TWIBBON & KONTROL FOTO -->
+      <section class="twb-canvas-card">
+        <div id="twb-stage" class="twb-stage" title="Klik untuk unggah foto atau geser foto untuk mengatur posisi">
+          <canvas id="twb-canvas"></canvas>
+          <div id="twb-stage-hint" class="twb-stage-hint">Klik kanvas atau tombol di bawah untuk unggah foto</div>
+        </div>
+
+        <div class="twb-controls">
+          <input type="file" id="twb-photo-input" accept="image/*" hidden>
+          <button type="button" id="btn-upload-photo" class="btn btn-accent twb-upload-primary">
+            Upload Foto dari Perangkat
+          </button>
+
+          <!-- Zoom (+) / (-) -->
+          <div class="twb-zoom-group">
+            <span>Zoom</span>
+            <button type="button" id="btn-zoom-out" class="twb-zoom-btn" title="Perkecil" disabled>&minus;</button>
+            <input type="range" id="twb-zoom" min="0.3" max="3" step="0.01" value="1">
+            <button type="button" id="btn-zoom-in" class="twb-zoom-btn" title="Perbesar" disabled>+</button>
+            <span id="twb-zoom-val" style="text-align:right;">100%</span>
+          </div>
+
+          <!-- Putar -->
+          <div class="twb-slider-row">
+            <span>Putar</span>
+            <input type="range" id="twb-rotate" min="-180" max="180" step="1" value="0">
+            <span id="twb-rotate-val" style="text-align:right;">0&deg;</span>
+          </div>
+
+          <!-- Alat Cepat -->
+          <div class="twb-tool-bar">
+            <button type="button" id="btn-flip-x" class="btn btn-outline btn-sm">Balik Horizontal</button>
+            <button type="button" id="btn-reset-photo" class="btn btn-outline btn-sm">Reset Posisi</button>
+          </div>
+
+          <!-- Bentuk Potongan -->
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;">Bentuk Bingkai</div>
+            <div class="twb-filter-bar">
+              <button type="button" class="twb-filter-chip twb-shape-chip active" data-shape="boxed-circle">Kotak Lubang Bulat</button>
+              <button type="button" class="twb-filter-chip twb-shape-chip" data-shape="circle">Bulat Penuh</button>
+              <button type="button" class="twb-filter-chip twb-shape-chip" data-shape="square">Kotak Penuh</button>
+            </div>
+          </div>
+
+          <!-- Filter Warna -->
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;">Filter Foto</div>
+            <div class="twb-filter-bar">
+              <button type="button" class="twb-filter-chip active" data-filter="none">Normal</button>
+              <button type="button" class="twb-filter-chip" data-filter="bright">Cerah</button>
+              <button type="button" class="twb-filter-chip" data-filter="warm">Hangat</button>
+              <button type="button" class="twb-filter-chip" data-filter="bw">Hitam Putih</button>
+            </div>
+          </div>
+
+          <!-- Identitas Pendukung (Galeri) -->
+          <div class="twb-supporter-box">
+            <div class="twb-supporter-inputs">
+              <input type="text" id="twb-supporter-name" placeholder="Nama Anda (opsional)" maxlength="100">
+              <input type="text" id="twb-supporter-class" placeholder="Kelas / Guru / Tendik" maxlength="60">
+            </div>
+            <label class="twb-supporter-check">
+              <input type="checkbox" id="twb-save-to-gallery" checked>
+              Tampilkan hasil saya di Galeri Pendukung
+            </label>
+          </div>
+
+          <!-- Tombol Unduh & Bagikan Langsung -->
+          <button type="button" id="btn-download-twb" class="btn btn-success twb-upload-primary" disabled>
+            Unduh Twibbon HD (Tanpa Watermark)
+          </button>
+
+          <div class="twb-direct-grid">
+            <button type="button" id="btn-direct-ig" class="btn btn-instagram" disabled>Bagikan ke Instagram</button>
+            <button type="button" id="btn-direct-fb" class="btn btn-facebook" disabled>Bagikan ke Facebook</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: INFO KAMPANYE, CAPTION & GALERI PENDUKUNG -->
+      <section class="twb-info-panel">
+        <!-- Info & Caption -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 id="twb-title">Class Meeting 2026 — Sekolah Rakyat Terintegrasi 68 Luwu Utara</h2>
+          </div>
+          <div class="panel-body">
+            <p id="twb-desc" style="font-size:13.5px;color:#475569;margin-bottom:10px;">
+              Pasang foto terbaikmu untuk memeriahkan kegiatan Class Meeting Sekolah Rakyat Terintegrasi 68 Luwu Utara (14–16 Desember 2026). Gratis, HD, dan tanpa watermark!
+            </p>
+            <div class="twb-stat-row">
+              <span class="twb-stat-pill">Unduhan: <strong id="twb-downloads-count">0</strong></span>
+              <span class="twb-stat-pill" style="background:#ecfdf5;color:#047857;">Gratis &amp; Tanpa Watermark</span>
+            </div>
+
+            <div style="margin-top:16px;">
+              <label for="twb-caption-text" style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">
+                Caption &amp; Hashtag Siap Pakai
+              </label>
+
+              <div id="twb-hashtag-list" class="twb-hashtag-wrap">
+                <button type="button" class="twb-hashtag-chip" data-tag="#ClassMeeting2026">#ClassMeeting2026</button>
+                <button type="button" class="twb-hashtag-chip" data-tag="#SRT68LuwuUtara">#SRT68LuwuUtara</button>
+                <button type="button" class="twb-hashtag-chip" data-tag="#SekolahRakyatTerintegrasi68">#SekolahRakyatTerintegrasi68</button>
+                <button type="button" class="twb-hashtag-chip" data-tag="#LuwuUtara">#LuwuUtara</button>
+                <button type="button" class="twb-hashtag-chip" data-tag="#BersamaMeraihPrestasi">#BersamaMeraihPrestasi</button>
+              </div>
+
+              <div class="twb-hashtag-input-row">
+                <input type="text" id="twb-custom-hashtag" placeholder="Tambah hashtag baru (mis. Kelas8A)">
+                <button type="button" id="btn-add-hashtag" class="btn btn-outline btn-sm">+ Tambah #</button>
+              </div>
+
+              <textarea id="twb-caption-text" class="twb-caption-box"></textarea>
+
+              <div class="twb-share-row">
+                <button type="button" id="btn-copy-caption" class="btn btn-primary btn-sm">Salin Caption</button>
+                <button type="button" id="btn-share-wa" class="btn btn-success btn-sm">Bagikan WhatsApp</button>
+                <button type="button" id="btn-copy-link" class="btn btn-outline btn-sm">Salin Link Twibbon</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galeri Pendukung -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Galeri Pendukung Twibbon</h2>
+            <div class="twb-gallery-header-meta">
+              <span id="twb-gallery-count" class="badge-kelas">0 Foto</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="twb-gallery-empty" class="twb-gallery-empty">
+              <strong>Belum ada foto di galeri</strong>
+              Jadilah yang pertama memasang dan mengunduh Twibbon ini!
+            </div>
+            <div id="twb-gallery-grid" class="twb-gallery-grid"></div>
+            <div style="text-align:center;margin-top:12px;">
+              <button type="button" id="btn-load-more-gallery" class="btn btn-outline btn-sm" style="display:none;">
+                Muat Lebih Banyak
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- DAFTAR KAMPANYE LAINNYA (Otomatis muncul jika > 1 kampanye) -->
+    <section id="twb-other-section" style="margin-top:26px;display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Pilihan Bingkai Twibbon Lainnya</h2>
+        </div>
+        <div class="panel-body">
+          <div id="twb-other-grid" class="twb-other-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; 2026 Sekolah Rakyat Terintegrasi 68 Luwu Utara — Portal Twibbon &amp; ID Card Class Meeting
+  </footer>
+
+  <!-- MODAL LIGHTBOX GALERI -->
+  <div id="modal-gallery" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2 id="modal-gal-name">Pendukung Twibbon</h2>
+        <button type="button" id="btn-close-gal-modal" class="btn btn-outline btn-sm">Tutup</button>
+      </div>
+      <div class="panel-body">
+        <img id="modal-gal-img" class="twb-lightbox-img" src="" alt="Hasil Twibbon">
+        <div class="twb-lightbox-meta">
+          <div style="font-size:12.5px;color:#475569;">
+            <strong id="modal-gal-class" style="color:#0f172a;display:block;">-</strong>
+            <span id="modal-gal-time">Baru saja</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a id="modal-gal-download" href="#" download="twibbon-pendukung.jpg" class="btn btn-primary btn-sm">Unduh</a>
+            <button type="button" id="btn-delete-gal-item" class="btn btn-danger btn-sm">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- URUTAN SKRIP WAJIB -->
+  <script src="assets/supabase-config.js"></script>
+  <script src="assets/default-data.js"></script>
+  <script src="assets/static-api.js"></script>
+  <script src="assets/twibbon.js"></script>
+</body>
+</html>
